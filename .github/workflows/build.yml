@@ -6,7 +6,8 @@ on:
 env:
   KERNEL_MANIFEST_URL: https://android.googlesource.com/kernel/manifest
   KERNEL_MANIFEST_BRANCH: common-android15-6.6-2025-09
-  LOCAL_MANIFEST_REPO: https://github.com/xiaomi-klee-devs/android_manifest
+  LOCAL_MANIFEST_URL: https://github.com/xiaomi-klee-devs/android_manifest
+  LOCAL_MANIFEST_BRANCH: kernel/bsp-klee-w-oss
 
 jobs:
   prepare:
@@ -43,22 +44,9 @@ jobs:
 
       - name: Sync kernel source
         run: |
-          repo init -u "$KERNEL_MANIFEST_URL" -b "$KERNEL_MANIFEST_BRANCH" --depth=1
-          git clone "$LOCAL_MANIFEST_REPO" .repo/local_manifests
+          repo init -u "$KERNEL_MANIFEST_URL" -b "$KERNEL_MANIFEST_BRANCH" --depth=1 --no-repo-verify
+          git clone "$LOCAL_MANIFEST_URL" -b "$LOCAL_MANIFEST_BRANCH" .repo/local_manifests
           repo sync --force-sync --no-clone-bundle --no-tags -j"$(nproc --all)"
-
-      - name: Check MTK signing key
-        run: |
-          KEY="kernel_device_modules-6.6/certs/mtk_signing_key.pem"
-          if [ ! -s "$KEY" ]; then
-            echo "$KEY is missing or empty, downloading..."
-            rm -f "$KEY"
-            mkdir -p "$(dirname "$KEY")"
-            curl -fL https://raw.githubusercontent.com/xiaomi-klee-devs/android_kernel_device_modules-6.6/refs/heads/bsp-klee-w-oss/certs/mtk_signing_key.pem -o "$KEY"
-          fi
-          test -s "$KEY" || { echo "Key is empty or download failed"; exit 1; }
-          grep -q "PRIVATE KEY" "$KEY" || { echo "Key file is invalid (no PRIVATE KEY block)"; exit 1; }
-          echo "OK: $KEY is present"
 
       - name: Fix Ubuntu 24.04 sandbox restriction
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
@@ -98,7 +86,7 @@ jobs:
 
       - name: Create git tag
         run: |
-          git tag -a "$TAG" -m "Beyond what's right, i want to live with you, raa."
+          git tag -a "$TAG" -m "Beyond what's right, i want to live with you, ktms."
           git push origin "$TAG"
 
       - name: Download all artifacts
@@ -114,9 +102,9 @@ jobs:
           tag_name: ${{ env.TAG }}
           files: artifact/**
           body: |
-            Device Target: POCO X8 Pro
+            Device Target: POCO X8 Pro / REDMI Turbo 5
             Kernel Manifest: https://github.com/xiaomi-klee-devs/android_manifest.git
-            Kernel Version: 6.6.89
+            Kernel Version: 6.6.163
             Clang Version: - (we're using bazel)
 
             ### Changelog:
