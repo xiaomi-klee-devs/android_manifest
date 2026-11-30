@@ -5,9 +5,9 @@ on:
 
 env:
   KERNEL_MANIFEST_URL: https://android.googlesource.com/kernel/manifest
-  KERNEL_MANIFEST_BRANCH: common-android15-6.6-2025-09
+  KERNEL_MANIFEST_BRANCH: common-android17-6.18-2026-12
   LOCAL_MANIFEST_URL: https://github.com/xiaomi-klee-devs/android_manifest
-  LOCAL_MANIFEST_BRANCH: kernel/bsp-klee-w-oss
+  LOCAL_MANIFEST_BRANCH: kernel/bsp-klee-c-oss
 
 jobs:
   prepare:
@@ -54,7 +54,7 @@ jobs:
       - name: Build kernel
         run: |
           mkdir -p "$ARTIFACT"
-          ./kernel_device_modules-6.6/build.sh
+          ./kernel_device_modules-6.18/build.sh
           cd out/dist
           zip -r9 "kernel-${DATE}.zip" .
           mv "kernel-${DATE}.zip" "$ARTIFACT"
@@ -104,7 +104,7 @@ jobs:
           body: |
             Device Target: POCO X8 Pro / REDMI Turbo 5
             Kernel Manifest: https://github.com/xiaomi-klee-devs/android_manifest.git
-            Kernel Version: 6.6.163
+            Kernel Version: 6.18.65
             Clang Version: - (we're using bazel)
 
             ### Changelog:
