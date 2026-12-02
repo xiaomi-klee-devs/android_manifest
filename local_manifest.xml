@@ -27,7 +27,24 @@
              revision="bsp-klee-c-oss">
         <linkfile src="BUILD.bazel" dest="BUILD" />
         <linkfile src="kleaf/bazel.WORKSPACE" dest="WORKSPACE" />
+        <linkfile src="bzlmod/mgk.MODULE.bazel" dest="MODULE.bazel" />
     </project>
+
+    <!-- Kleaf dist rules -->
+    <project remote="aosp"
+             path="build/bazel_common_rules"
+             name="platform/build/bazel_common_rules"
+             revision="main" />
+
+    <!-- Bzlmod source dependencies -->
+    <project remote="aosp"
+             path="external/protobuf"
+             name="platform/external/protobuf"
+             revision="main" />
+    <project remote="aosp"
+             path="external/stg"
+             name="platform/external/stg"
+             revision="main" />
 
     <!-- Kernel sources -->
     <project remote="klee-blobs"
