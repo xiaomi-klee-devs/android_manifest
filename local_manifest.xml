@@ -31,10 +31,10 @@
     </project>
 
     <!-- Kleaf dist rules -->
-    <project remote="aosp"
+    <project remote="klee-blobs"
              path="build/bazel_common_rules"
-             name="platform/build/bazel_common_rules"
-             revision="main" />
+             name="android_build_bazel_common_rules"
+             revision="bsp-klee-c-oss" />
 
     <!-- Bzlmod source dependencies -->
     <project remote="aosp"
@@ -45,6 +45,27 @@
              path="external/stg"
              name="platform/external/stg"
              revision="main" />
+
+    <!-- Prebuilt toolchains -->
+    <remove-project name="kernel/prebuilts/build-tools" />
+    <project remote="klee-blobs"
+             path="prebuilts/kernel-build-tools"
+             name="android_prebuilts_kernel_build_tools"
+             revision="bsp-klee-c-oss" />
+
+    <!--
+      prebuilts/clang main-kernel-2026 does not contain
+      kleaf/python_toolchain_repository.bzl, which the Klee build/kernel fork
+      loads. Provide it from a small overlay repository instead of forking the
+      7.4 GB clang prebuilt.
+    -->
+    <project remote="klee-blobs"
+             path="prebuilts/clang/kleaf-overlay"
+             name="android_prebuilts_clang_kleaf_overlay"
+             revision="bsp-klee-c-oss">
+        <linkfile src="kleaf/python_toolchain_repository.bzl"
+                  dest="prebuilts/clang/host/linux-x86/kleaf/python_toolchain_repository.bzl" />
+    </project>
 
     <!-- Kernel sources -->
     <project remote="klee-blobs"
