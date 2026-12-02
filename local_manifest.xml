@@ -53,19 +53,13 @@
              name="android_prebuilts_kernel_build_tools"
              revision="bsp-klee-c-oss" />
 
-    <!--
-      prebuilts/clang main-kernel-2026 does not contain
-      kleaf/python_toolchain_repository.bzl, which the Klee build/kernel fork
-      loads. Provide it from a small overlay repository instead of forking the
-      7.4 GB clang prebuilt.
-    -->
-    <project remote="klee-blobs"
-             path="prebuilts/clang/kleaf-overlay"
-             name="android_prebuilts_clang_kleaf_overlay"
-             revision="bsp-klee-c-oss">
-        <linkfile src="kleaf/python_toolchain_repository.bzl"
-                  dest="prebuilts/clang/host/linux-x86/kleaf/python_toolchain_repository.bzl" />
-    </project>
+    <remove-project name="platform/prebuilts/clang/host/linux-x86" />
+    <project remote="aosp"
+             path="prebuilts/clang/host/linux-x86"
+             name="platform/prebuilts/clang/host/linux-x86"
+             revision="main-kernel-2027"
+             groups="ddk"
+             clone-depth="1" />
 
     <!-- Kernel sources -->
     <project remote="klee-blobs"
