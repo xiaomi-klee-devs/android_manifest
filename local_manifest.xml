@@ -3,9 +3,13 @@
     <!-- POCO X8 Pro (klee) Device Manifest for Halcyon 17.0-->
     <remote name="klee-blobs" fetch="https://github.com/xiaomi-klee-devs" />
 
+    <!-- Kernel repos -->
+    <project name="android_kernel" path="kernel/xiaomi/klee" remote="klee-blobs" revision="bsp-klee-w-oss" />
+    <project name="android_kernel_device_modules" path="kernel/xiaomi/klee-modules" remote="klee-blobs" revision="bsp-klee-w-oss" />
+    <project name="android_vendor_mediatek_kernel_modules" path="kernel/xiaomi/klee-mediatek-modules" remote="klee-blobs" revision="bsp-klee-w-oss" />
+
     <!-- Device core repos -->
     <project name="android_device_xiaomi_klee" path="device/xiaomi/klee" remote="klee-blobs" revision="lineage-24.0" />
-    <project name="android_device_xiaomi_klee-kernel" path="device/xiaomi/klee-kernel" remote="klee-blobs" revision="lineage-24.0" />
     <project name="android_device_xiaomi_klee-miuicamera" path="device/xiaomi/klee-miuicamera" remote="klee-blobs" revision="lineage-24.0" />
     <project name="android_vendor_xiaomi_klee" path="vendor/xiaomi/klee" remote="klee-blobs" revision="lineage-24.0" />
     <project name="android_vendor_xiaomi_klee-miuicamera" path="vendor/xiaomi/klee-miuicamera" remote="klee-blobs" revision="lineage-24.0" />
