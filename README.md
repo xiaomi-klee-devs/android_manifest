@@ -26,11 +26,15 @@ Initialize the ROM build environment by sourcing the envsetup.sh script:
 ```
 source build/envsetup.sh
 ```
+Select your build type using export:
+```
+export HALCYON_BUILD_TYPE=Alpha/Beta/Enchanted
+```
 Use breakfast to configure the build for your device:
 ```
-breakfast klee
+lunch halcyon_klee-cp2a-userdebug
 ```
 Start the compilation:
 ```
-m shinkai
+m xana -j$(nproc --all)
 ```
