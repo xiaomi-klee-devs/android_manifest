@@ -14,6 +14,14 @@ Then use a command like this to clone the local manifest at the root of your loc
 ```
 git clone https://github.com/xiaomi-klee-devs/android_manifest .repo/local_manifests -b android/lineage-24.0
 ```
+Optional: switch kernel version before syncing (defaults to Linux 6.6 `bsp-klee-w-oss`):
+```
+# Use Linux 7.3
+./.repo/local_manifests/switch-kernel.sh 7.3
+
+# Use Linux 6.6
+./.repo/local_manifests/switch-kernel.sh 6.6
+```
 Then to sync up:
 ```
 repo sync --no-clone-bundle --no-tags -j"$(nproc --all)"
