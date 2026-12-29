@@ -5,9 +5,9 @@ on:
 
 env:
   KERNEL_MANIFEST_URL: https://android.googlesource.com/kernel/manifest
-  KERNEL_MANIFEST_BRANCH: common-android17-6.18-2026-12
+  KERNEL_MANIFEST_BRANCH: common-android18-7.3-lts
   LOCAL_MANIFEST_URL: https://github.com/xiaomi-klee-devs/android_manifest
-  LOCAL_MANIFEST_BRANCH: kernel/bsp-klee-c-oss
+  LOCAL_MANIFEST_BRANCH: kernel/lineage-25.0
 
 jobs:
   prepare:
@@ -40,7 +40,11 @@ jobs:
           chmod a+x ~/.bin/repo
           echo "$HOME/.bin" >> "$GITHUB_PATH"
           sudo apt-get update -y
-          sudo apt-get install -y device-tree-compiler python3
+          sudo apt-get install -y \
+            bc bison flex build-essential cargo \
+            libdw-dev libelf-dev libssl-dev lz4 xz-utils \
+            zlib1g-dev zstd cpio rsync kmod \
+            device-tree-compiler python3
 
       - name: Sync kernel source
         run: |
@@ -48,14 +52,14 @@ jobs:
           git clone "$LOCAL_MANIFEST_URL" -b "$LOCAL_MANIFEST_BRANCH" .repo/local_manifests
           repo sync --force-sync --no-clone-bundle --no-tags -j"$(nproc --all)"
 
-      - name: Fix Ubuntu 24.04 sandbox restriction
-        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-
       - name: Build kernel
         run: |
-          mkdir -p "$ARTIFACT"
-          ./kernel_device_modules-6.18/build.sh
-          cd out/dist
+          mkdir -p "$ARTIFACT" out-7.3/dist
+          ./kernel_device_modules-7.3/build.sh
+          cp out-7.3/kernel/arch/arm64/boot/Image* out-7.3/dist/
+          find out-7.3/vendor-modules out-7.3/device out-7.3/modules out-7.3/kernel \
+            -name '*.ko' -exec cp {} out-7.3/dist/ \;
+          cd out-7.3/dist
           zip -r9 "kernel-${DATE}.zip" .
           mv "kernel-${DATE}.zip" "$ARTIFACT"
 
@@ -104,8 +108,8 @@ jobs:
           body: |
             Device Target: POCO X8 Pro / REDMI Turbo 5
             Kernel Manifest: https://github.com/xiaomi-klee-devs/android_manifest.git
-            Kernel Version: 6.18.65
-            Clang Version: - (we're using bazel)
+            Kernel Version: 7.3
+            Clang Version: LLVM 23.1.8 + Rust 1.100.1 (make)
 
             ### Changelog:
             - just read the commits.
